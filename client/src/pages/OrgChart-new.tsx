@@ -150,11 +150,9 @@ import { BsInstagram, BsLinkedin } from "react-icons/bs";
 import "../styles/org.css";
 import slants from "../orgchart/slants.png";
 import brackets from "../orgchart/brackets.png"
-import leadGlobe from "../orgchart/lead-globe.png"
 import doodles from "../orgchart/doodles.png"
-import leadCircles from "../orgchart/lead-circles.png"
-import arrowPink from "../orgchart/arrow-pink.png"
-import arcPink from "../orgchart/arc-pink.png"
+import arrow from "../orgchart/arrow.png"
+import arc from "../orgchart/arc.png"
 
 interface Person {
   role: string
@@ -365,7 +363,7 @@ const data2027: OrgChartData = {
         coordinators: [
           { name: "Amruth", img: amruthImg },
           { name: "Santosh", img: santoshImg },
-          { name: "Sruthi Sami", img: sruthiSamiImg },
+          { name: "Sruthi", img: sruthiSamiImg },
         ],
       };
     }
@@ -774,6 +772,48 @@ const data2024: OrgChartData = {
 
 const headerColors = ["#F9AB00", "#34A853", "#4285F4", "#34A853", "#FF73B0", "#F9AB00", "#4285F4", "#34A853", "#4285F4", "#4285F4", "#F9AB00", "#4285F4", "#FF73B0"];
 
+const doodleFade = "linear-gradient(to bottom, transparent, #000 120px, #000 calc(100% - 200px), transparent calc(100% - 40px))";
+
+const isCoLead = (person: DomainLead) => person.role.trim() === "Co";
+
+interface DomainGroup extends DomainLead { leads: DomainLead[] }
+
+const groupByDomain = (people: DomainLead[]): DomainGroup[] => {
+  const groups: DomainGroup[] = [];
+  people.forEach((person, i) => {
+    const existing = groups.find((group) => group.role === person.role);
+    if (existing) {
+      existing.leads.push(person);
+      return;
+    }
+    groups.push({
+      ...person,
+      headerColor: person.headerColor || headerColors[i % headerColors.length],
+      coordinators: [...person.coordinators].sort((a, b) => a.name.trim().localeCompare(b.name.trim())),
+      leads: [person],
+    });
+  });
+  return groups;
+};
+
+const arrangeRows = (groups: DomainGroup[]): DomainGroup[][] => {
+  const singles = groups.filter((group) => group.leads.length === 1);
+  const pairs = groups.filter((group) => group.leads.length > 1);
+  const rows: DomainGroup[][] = [];
+  const openingRows = Math.max(0, Math.floor((singles.length - pairs.length) / 3));
+  for (let i = 0; i < openingRows; i++) {
+    rows.push(singles.splice(0, 3));
+  }
+  pairs.forEach((pair, i) => {
+    const single = singles.splice(0, 1);
+    rows.push(i % 2 === 0 ? [pair, ...single] : [...single, pair]);
+  });
+  while (singles.length > 0) {
+    rows.push(singles.splice(0, 3));
+  }
+  return rows;
+};
+
 const OrgChart = () => {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   const [year, setYear] = useState<number>(2027)
@@ -798,7 +838,6 @@ const OrgChart = () => {
   }
 
   const hideSelected = () => setSelectedPerson(null)
-  const colorIndex = openIndex !== null ? openIndex % headerColors.length : 0;
 
   const hideSelectedDelayed = (delay = 2) => {
     clearHideTimer()
@@ -815,14 +854,24 @@ const OrgChart = () => {
     }
   }
 
-  const columns = 3
+  const organizers = year === 2027
+    ? [
+      { name: "D L Sarvani", role: "", img: dlSarvaniLeadImg },
+      { name: "Bhanu Prakash", role: "Co", img: bhanuPrakashCoLeadImg },
+      { name: "Pavitra", role: "Design", img: pavitraLeadImg },
+    ]
+    : []
+  const chapterTeam = organizers.length > 0
+    ? organizers
+    : [dataToDisplay.lead]
+  const domainLeads = year === 2027
+    ? dataToDisplay.domainLeads.filter((person) => !isCoLead(person))
+    : dataToDisplay.domainLeads
 
   const panelRef = useRef<HTMLDivElement | null>(null);
 
-  const rows = []
-  for (let i = 0; i < dataToDisplay.domainLeads.length; i += columns) {
-    rows.push(dataToDisplay.domainLeads.slice(i, i + columns))
-  }
+  const rows = arrangeRows(groupByDomain(domainLeads))
+  const orderedGroups = rows.flat()
 
   useEffect(() => {
     if (openIndex !== null && panelRef.current) {
@@ -837,8 +886,8 @@ const OrgChart = () => {
 
   return (
     <div className="orgchart">
-      <div className="min-h-screen z-40 py-20 md:py-20 flex flex-col items-center relative overflow-x-hidden" style={{ background: "#FFFFFF" }}>
-        <h1 className="text-4xl md:text-5xl font-normal mb-4 text-center tracking-wide flex items-center justify-center gap-4">
+      <div className="min-h-screen z-40 py-14 sm:py-16 flex flex-col items-center relative overflow-x-hidden" style={{ background: "#FFFFFF" }}>
+        <h1 className="text-[32px] sm:text-4xl md:text-5xl font-normal text-center tracking-wide flex items-center justify-center gap-4">
 
           <span className="hidden [@media(min-width:480px)]:inline animate-spin [animation-duration:6s]">
             <img src={star} alt="star" className="w-9 h-9" />
@@ -853,7 +902,7 @@ const OrgChart = () => {
         </h1>
 
 
-        <div className="flex gap-2 mb-12 mt-7 p-1 rounded-full w-fit" style={{ background: "#E8F0FE" }}>
+        <div className="flex gap-1 sm:gap-2 mt-10 mb-14 sm:mb-16 p-1 rounded-full w-fit" style={{ background: "#E8F0FE" }}>
           {[2027, 2026, 2025, 2024].map((y) => (
             <button
               key={y}
@@ -862,7 +911,7 @@ const OrgChart = () => {
                 setOpenIndex(null);
                 setSelectedPerson(null);
               }}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200
+              className={`px-5 sm:px-6 py-2 rounded-full text-sm font-medium transition-all duration-200
                       ${year === y
                   ? " shadow-md"
                   : "hover:bg-white"
@@ -873,8 +922,8 @@ const OrgChart = () => {
             </button>
           ))}
         </div>
-        <div className="w-full py-20 flex justify-center px-2" style={{ background: "#E8F0FE" }}>
-          <div className="max-w-7xl w-full flex flex-col lg:flex-row items-center gap-10 lg:gap-16 px-4">
+        <div className="w-full px-5 sm:px-8 py-14 sm:py-16" style={{ background: "#E8F0FE" }}>
+          <div className="max-w-[1000px] mx-auto w-full flex flex-col md:flex-row items-center gap-8 lg:gap-14">
 
 
             <div className="flex-shrink-0 w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-full overflow-hidden">
@@ -886,7 +935,7 @@ const OrgChart = () => {
             </div>
 
 
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10">
+            <div className="flex-1 min-w-0 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10">
 
               <div className="text-center md:text-left max-w-xl">
                 <p className="text-sm text-gray-500 tracking-wide mb-2 desc">
@@ -913,7 +962,7 @@ const OrgChart = () => {
               </div>
               <img
                 src={slants}
-                className="hidden [@media(min-width:1036px)]:block mt-10 w-32 md:w-36 lg:w-40 h-auto object-contain"
+                className="hidden [@media(min-width:1036px)]:block flex-shrink-0 w-36 h-auto object-contain"
               />
 
             </div>
@@ -921,159 +970,53 @@ const OrgChart = () => {
         </div>
 
 
-        {year === 2027 && (
-          <div
-            className="w-full pt-5 pb-16 flex flex-col items-center px-2 relative"
-            style={{ background: "#FFD6E8" }}
-          >
-            <img
-              src={arrowPink}
-              alt="arrow"
-              className="hidden [@media(min-width:1300px)]:block absolute left-[20%] top-[64px] h-20 w-auto"
-            />
-            <div className="flex items-center gap-2 sm:gap-3 mt-8 sm:mt-10 mb-6 sm:mb-8 flex-wrap justify-center">
+        <div className="relative w-full px-5 sm:px-8 py-14 sm:py-16" style={{ backgroundColor: "#FFE7A5" }}>
+          <img
+            src={arrow}
+            alt=""
+            className={`hidden [@media(min-width:1300px)]:block absolute w-auto ${organizers.length > 0
+              ? "left-[calc(50%-403px)] top-[72px] h-14"
+              : "left-[25%] top-[64px] h-20"
+              }`}
+          />
+          <img
+            src={arc}
+            alt=""
+            className={`hidden [@media(min-width:1300px)]:block absolute w-auto ${organizers.length > 0
+              ? "left-[calc(50%+240px)] top-[38px] h-28"
+              : "right-[25%] bottom-[38px] h-40"
+              }`}
+          />
+          <div className="w-full max-w-[1000px] mx-auto">
 
-              <img src={brackets} alt="bracket" className="h-10 sm:h-12 md:h-16 w-auto" />
-
-              <h2
-                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-tight 
-                border-2 border-black px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 rounded-xl md:rounded-2xl text-center"
-                style={{ backgroundColor: "#FF73B0" }}
-              >
-                Chapter Organizers
-              </h2>
-
-              <img src={brackets} alt="bracket" className="h-10 sm:h-12 md:h-16 w-auto scale-x-[-1]" />
-
+            <div className="flex items-center justify-center mb-10">
+              <div className="flex items-center gap-3">
+                <img src={brackets} alt="" className="h-12 md:h-14 w-auto" />
+                <h2
+                  className="text-xl sm:text-2xl md:text-3xl font-normal tracking-tight border-2 border-[#1A1A1A] px-5 sm:px-7 py-2.5 rounded-2xl text-center"
+                  style={{ backgroundColor: "#FFD427" }}
+                >
+                  {organizers.length > 0 ? "Chapter's Organizers" : "Chapter's Organizer"}
+                </h2>
+                <img src={brackets} alt="" className="h-12 md:h-14 w-auto scale-x-[-1]" />
+              </div>
             </div>
 
-            <div className="w-full max-w-[960px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 px-4 justify-items-center">
-              {[
-                { name: "D L Sarvani", img: dlSarvaniLeadImg },
-                { name: "Bhanu Prakash", img: bhanuPrakashCoLeadImg },
-                { name: "Pavitra", img: pavitraLeadImg },
-              ].map((organizer) => (
-                <div
-                  key={organizer.name}
-                  className="border-2 relative border-gray-400
-                  transition-all duration-300 hover:-translate-y-1 hover:shadow-sm
-                  w-full max-w-[260px] sm:max-w-[300px] flex flex-col items-center
-                  py-5 sm:py-6 md:py-8 px-4 sm:px-5 md:px-6"
-                  style={{ background: "#FFD6E8" }}
-                >
-                  <div className="text-black text-center flex flex-col items-center">
-                    <img
-                      src={organizer.img}
-                      alt={organizer.name}
-                      className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[170px] md:h-[170px] object-cover rounded-full"
-                    />
-
-                    <h2
-                      className="text-lg font-semibold mt-4"
-                      style={{ fontFamily: '"Google Sans", sans-serif' }}
-                    >
-                      {organizer.name}
-                    </h2>
-
-                    <p
-                      className="text-sm text-gray-500"
-                      style={{ fontFamily: '"Google Sans", sans-serif' }}
-                    >
-                      Organizer
-                    </p>
-                  </div>
-
-                  <svg className="absolute h-6 w-6 -top-3 -left-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-
-                  <svg className="absolute h-6 w-6 -bottom-3 -left-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-
-                  <svg className="absolute h-6 w-6 -top-3 -right-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-
-                  <svg className="absolute h-6 w-6 -bottom-3 -right-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-                </div>
+            <div className={`grid grid-cols-1 gap-10 ${organizers.length > 0 ? "md:grid-cols-3 md:gap-8 lg:gap-14" : "max-w-[340px] md:max-w-[296px] mx-auto"}`}>
+              {chapterTeam.map((person) => (
+                <GlassCard
+                  key={person.name}
+                  profileImage={person.img}
+                  personRole={person.role}
+                  personName={person.name}
+                  outlined
+                />
               ))}
             </div>
-
-            <img
-              src={arcPink}
-              alt="arrow"
-              className="hidden [@media(min-width:1300px)]:block absolute right-[3%] 2xl:right-[10%] bottom-[38px] h-40 w-auto"
-            />
-          </div>
-        )}
-
-        <div
-          className="w-full py-10 sm:py-12 flex flex-col items-center px-4 sm:px-6 relative overflow-hidden"
-          style={{ backgroundColor: "#ffe7a5" }}
-        >
-          <div className="text-center mb-5 sm:mb-6 relative z-10">
-
-            <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-[#1A1A1A]">
-              LEAD
-            </h2>
-          </div>
-
-          <div
-            className="w-full max-w-[260px] sm:max-w-[280px] md:max-w-[300px] bg-white border-2 border-[#1A1A1A] rounded-xl overflow-hidden
-            shadow-[4px_4px_0px_#1A1A1A] transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#1A1A1A]
-            relative z-10"
-          >
-            <div
-              className="flex items-center justify-between px-4 py-2 border-b-2 border-[#1A1A1A]"
-              style={{ backgroundColor: "#FFF5D6" }}
-            >
-              <img
-                src={leadCircles}
-                alt="decorative circles"
-                className="h-3.5 w-auto object-contain select-none pointer-events-none"
-              />
-              <span className="text-[10px] tracking-wider uppercase text-gray-600 desc">
-                lead • {year}
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center text-center px-6 py-5 sm:py-6">
-              <div className="relative flex-shrink-0">
-                <div
-                  className="absolute inset-0 translate-x-1 translate-y-1 rounded-full border border-[#1A1A1A]/30"
-                  style={{ backgroundColor: "rgba(255, 212, 39, 0.45)" }}
-                />
-                <img
-                  src={dataToDisplay.lead.img}
-                  alt={dataToDisplay.lead.name}
-                  className="relative w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] md:w-[170px] md:h-[170px] object-cover rounded-full border-2 border-[#1A1A1A] bg-white"
-                />
-              </div>
-
-              <h3
-                className="text-lg font-semibold text-[#1A1A1A] mt-4"
-                style={{ fontFamily: '"Google Sans", sans-serif' }}
-              >
-                {dataToDisplay.lead.name}
-              </h3>
-
-              <p className="text-xs uppercase tracking-widest text-[#9E6B00] font-medium desc mt-1">
-                {dataToDisplay.lead.role ? `${dataToDisplay.lead.role} Lead` : "Lead"}
-              </p>
-
-              <img
-                src={leadGlobe}
-                alt="globe"
-                className="w-10 h-auto mt-3 object-contain select-none pointer-events-none"
-              />
-            </div>
           </div>
         </div>
 
-        <div className="text-center mt-20 mb-20">
+        <div className="text-center px-5 mt-14 sm:mt-16 mb-10">
           <p className="text-gray-500 text-md desc">
             meet our specialized units
           </p>
@@ -1083,23 +1026,27 @@ const OrgChart = () => {
           </h2>
 
         </div>
-        <div
-          className="w-full animate-floatbg xl:bg-none 2xl:bg-[length:750px]"
-          style={{
-            backgroundImage:
-              typeof window !== "undefined" && window.innerWidth >= 1300
-                ? `url(${doodles})`
-                : "none",
-            backgroundRepeat: "repeat",
-            backgroundSize: "750px",
-          }}
-        >
-          <div className="max-w-[1000px] mx-auto bg-white px-6 md:px-8 [@media(min-width:1300px)]:px-0">
+        <div className="relative w-full px-5 sm:px-8">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 animate-floatbg pointer-events-none"
+            style={{
+              backgroundImage:
+                typeof window !== "undefined" && window.innerWidth >= 1300
+                  ? `url(${doodles})`
+                  : "none",
+              backgroundRepeat: "repeat",
+              backgroundSize: "750px",
+              maskImage: doodleFade,
+              WebkitMaskImage: doodleFade,
+            }}
+          />
+          <div className="relative flow-root max-w-[1000px] mx-auto bg-white shadow-[0_0_24px_24px_#FFFFFF]">
 
             <div className="w-full">
               {rows.map((row, rowIndex) => {
 
-                const startIndex = rowIndex * columns
+                const startIndex = rows.slice(0, rowIndex).flat().length
                 const endIndex = startIndex + row.length - 1
 
                 const isOpenInRow =
@@ -1108,20 +1055,20 @@ const OrgChart = () => {
                   openIndex <= endIndex
 
                 const person =
-                  isOpenInRow ? dataToDisplay.domainLeads[openIndex!] : null
+                  isOpenInRow ? orderedGroups[openIndex!] : null
 
                 return (
                   <React.Fragment key={rowIndex}>
-                    <div className="mb-10 sm:mb-12 md:mb-16">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 md:gap-10">
+                    <div className="mb-10 md:mb-8 lg:mb-14 last:mb-0">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 lg:gap-14">
 
-                        {row.map((person, i) => {
+                        {row.flatMap((person, i) => {
 
                           const index = startIndex + i
 
-                          return (
+                          return person.leads.map((lead) => (
                             <motion.div
-                              key={index}
+                              key={lead.name}
                               onClick={() => {
                                 if (person.coordinators.length === 0) return;
 
@@ -1136,17 +1083,18 @@ const OrgChart = () => {
                               initial={{ opacity: 0, y: 40 }}
                               whileInView={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.5, delay: i * 0.1 }}
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.97 }}
+                              whileHover={{ scale: 1.02 }}
+                              whileTap={{ scale: 0.98 }}
                               viewport={{ once: true }}
                             >
                               <GlassCard
-                                profileImage={person.img}
-                                personRole={person.role}
-                                personName={person.name}
+                                profileImage={lead.img}
+                                personRole={lead.role}
+                                personName={lead.name}
+                                outlined
                               />
                             </motion.div>
-                          )
+                          ))
                         })}
 
                       </div>
@@ -1160,11 +1108,11 @@ const OrgChart = () => {
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.35, ease: "easeInOut" }}
-                            className="border border-black mt-10 overflow-hidden shadow-sm"
+                            className="border border-black mt-10 md:mt-8 lg:mt-14 overflow-hidden shadow-sm"
                           >
                             <div
                               className="relative flex items-center px-6 py-4 border-b border-black"
-                              style={{ backgroundColor: person.headerColor || headerColors[colorIndex] }}
+                              style={{ backgroundColor: person.headerColor }}
                             >
                               <h2 className="text-base sm:text-lg font-semibold text-center w-full">
                                 {person.role} Coordinators
@@ -1211,7 +1159,6 @@ const OrgChart = () => {
                                   />
 
                                   <h3 className="font-semibold text-sm">{coord.name}</h3>
-                                  <p className="text-xs text-gray-500">Coordinator</p>
                                 </motion.div>
                               ))}
                             </div>
