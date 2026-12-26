@@ -104,6 +104,45 @@ import AbhijeetImg from "./Domain Info/profile_images/Outreach/Abhijeet Jetti.pn
 import akashImg from "./Domain Info/profile_images/AIML/akash.png";
 import manikantaG from "./Domain Info/images/WEB DEV/manikanta-g.png";
 import lakshitaG from "./Domain Info/images/WEB DEV/lakshita-g.png";
+import autiSahasraImg from "./Domain Info/images/WomenInTech/auti_sahasra.jpg";
+import kampalliPallaviImg from "./Domain Info/images/WomenInTech/kampalli_pallavi.jpg";
+import yasaswiniLeadImg from "./Domain Info/images/WomenInTech/yasaswini_lead.jpg";
+import sriHansikaLeadImg from "./Domain Info/images/WEB DEV/sri_hansika_lead.png";
+import amruthImg from "./Domain Info/images/WEB DEV/amruth.png";
+import santoshImg from "./Domain Info/images/WEB DEV/santosh.png";
+import sruthiSamiImg from "./Domain Info/images/WEB DEV/sruthi_sami.png";
+import pavanKumarLeadImg from "./Domain Info/images/CP/pavan_kumar_lead.jpg";
+import khyathamPratikshaImg from "./Domain Info/images/CP/khyatham_pratiksha_reddy.jpg";
+import pSaiCharanImg from "./Domain Info/images/CP/p_sai_charan.jpg";
+import sNaveenImg from "./Domain Info/images/CP/s_naveen.jpg";
+import saiRitheshLeadImg from "./Domain Info/images/AppDev/sai_rithesh_lead.jpg";
+import dPranaviImg from "./Domain Info/images/AppDev/d_pranavi.jpg";
+import satyaPrakashImg from "./Domain Info/images/AppDev/satya_prakash.jpg";
+import pavitraLeadImg from "./Domain Info/images/design/pavitra_lead.jpg";
+import ashwithaImg from "./Domain Info/images/design/ashwitha.jpg";
+import geethikaImg from "./Domain Info/images/design/geethika.jpg";
+import krishnaTejaImg from "./Domain Info/images/design/krishna_teja.jpg";
+import sriCharanImg from "./Domain Info/images/design/sri_charan.jpg";
+import vaishnaviImg from "./Domain Info/images/design/vaishnavi.jpg";
+import abdulRaheemLeadImg from "./Domain Info/images/design/abdul_raheem_lead.jpg";
+import sriHarshithaLeadImg from "./Domain Info/images/Hardware/sri_harshitha_lead.jpg";
+import nithyaHasiniImg from "./Domain Info/images/Hardware/nithya_hasini.jpg";
+import nSiddharthaImg from "./Domain Info/images/Hardware/n_siddhartha.jpg";
+import akashLead2027Img from "./Domain Info/images/ML/akash_lead_2027.jpg";
+import kaushikPLeadImg from "./Domain Info/images/ML/kaushik_p_lead.jpg";
+import vikramadityaImg from "./Domain Info/images/ML/vikramaditya_sai_p.jpg";
+import jignaImg from "./Domain Info/images/ML/jigna.jpg";
+import bShashankImg from "./Domain Info/images/TandC/b_shashank.jpg";
+import shaunAngelImg from "./Domain Info/images/TandC/shaun_angel.jpg";
+import ashrayaLeadImg from "./Domain Info/images/TandC/ashraya_lead.jpg";
+import vardhanLeadImg from "./Domain Info/images/TandC/vardhan_lead.jpg";
+import bhanuPrakashCoLeadImg from "./images/bhanu_prakash_colead.jpg";
+import dlSarvaniLeadImg from "./images/dl_sarvani_lead.jpg";
+import rSathwikaLeadImg from "./Domain Info/images/MANAGEMENT/r_sathwika_reddy_lead.jpg";
+import vindyaDImg from "./Domain Info/images/MANAGEMENT/vindya_d.jpg";
+import anishImg from "./Domain Info/images/MANAGEMENT/anish.jpg";
+import nischalImg from "./Domain Info/images/MANAGEMENT/nischal.jpg";
+import rakshithaImg from "./Domain Info/images/MANAGEMENT/rakshitha.jpg";
 import Popover from "./Popover";
 import GlassCard from "./GlassCard";
 import star from "../orgchart/star.png"
@@ -111,9 +150,11 @@ import { BsInstagram, BsLinkedin } from "react-icons/bs";
 import "../styles/org.css";
 import slants from "../orgchart/slants.png";
 import brackets from "../orgchart/brackets.png"
-import arrow from "../orgchart/arrow.png"
+import leadGlobe from "../orgchart/lead-globe.png"
 import doodles from "../orgchart/doodles.png"
-import arc from "../orgchart/arc.png"
+import leadCircles from "../orgchart/lead-circles.png"
+import arrowPink from "../orgchart/arrow-pink.png"
+import arcPink from "../orgchart/arc-pink.png"
 
 interface Person {
   role: string
@@ -124,7 +165,7 @@ interface Person {
 }
 interface Coordinator { name: string; img: string }
 interface Volunteer { name: string; img: string }
-interface DomainLead extends Person { coordinators: Coordinator[]; volunteers: Volunteer[]; type?: string }
+interface DomainLead extends Person { coordinators: Coordinator[]; volunteers: Volunteer[]; type?: string; headerColor?: string }
 interface OrgChartData { facultyAdvisor: Person; lead: Person; domainLeads: DomainLead[] }
 
 const data2026: OrgChartData = {
@@ -298,6 +339,200 @@ const data2026: OrgChartData = {
     },
 
   ],
+};
+
+const data2027: OrgChartData = {
+  ...data2026,
+  lead: { role: "", name: "D L Sarvani", img: dlSarvaniLeadImg },
+  domainLeads: data2026.domainLeads.flatMap((domain) => {
+    if (domain.role === "Outreach") {
+      return [];
+    }
+    if (domain.role.trim() === "Co") {
+      return {
+        ...domain,
+        name: "Bhanu Prakash",
+        img: bhanuPrakashCoLeadImg,
+        headerColor: "#4285F4",
+      };
+    }
+    if (domain.role === "WebDev") {
+      return {
+        ...domain,
+        name: "Sri Hansika Venigalla",
+        img: sriHansikaLeadImg,
+        headerColor: "#4285F4",
+        coordinators: [
+          { name: "Amruth", img: amruthImg },
+          { name: "Santosh", img: santoshImg },
+          { name: "Sruthi Sami", img: sruthiSamiImg },
+        ],
+      };
+    }
+    if (domain.role === "CP") {
+      return {
+        ...domain,
+        name: "Pavan Kumar",
+        img: pavanKumarLeadImg,
+        headerColor: "#34A853",
+        coordinators: [
+          { name: "Khyatham Pratiksha Reddy", img: khyathamPratikshaImg },
+          { name: "P Sai Charan", img: pSaiCharanImg },
+          { name: "S Naveen", img: sNaveenImg },
+        ],
+      };
+    }
+    if (domain.role === "Management") {
+      return {
+        ...domain,
+        name: "R. Sathwika Reddy",
+        img: rSathwikaLeadImg,
+        headerColor: "#FF73B0",
+        coordinators: [
+          { name: "Vindya D", img: vindyaDImg },
+          { name: "Anish", img: anishImg },
+          { name: "Nischal", img: nischalImg },
+          { name: "Rakshitha", img: rakshithaImg },
+        ],
+      };
+    }
+    if (domain.role === "AIML") {
+      const aimlCoordinators = [
+        { name: "Vikramaditya Sai P", img: vikramadityaImg },
+        { name: "Jigna", img: jignaImg },
+      ];
+      return [
+        {
+          ...domain,
+          name: "Akash",
+          img: akashLead2027Img,
+          headerColor: "#4285F4",
+          coordinators: aimlCoordinators,
+        },
+        {
+          ...domain,
+          name: "Kaushik P",
+          img: kaushikPLeadImg,
+          headerColor: "#4285F4",
+          coordinators: aimlCoordinators,
+        },
+      ];
+    }
+    if (domain.role === "AppDev") {
+      return {
+        ...domain,
+        name: "Sai Rithesh Domakuntla",
+        img: saiRitheshLeadImg,
+        headerColor: "#F9AB00",
+        coordinators: [
+          { name: "D Pranavi", img: dPranaviImg },
+          { name: "Satya Prakash", img: satyaPrakashImg },
+        ],
+      };
+    }
+    if (domain.role === "Design and Social Media" && domain.name === "Vishnu Vardhan") {
+      return {
+        ...domain,
+        name: "Pavitra",
+        img: pavitraLeadImg,
+        headerColor: "#4285F4",
+        coordinators: [
+          { name: "Ashwitha", img: ashwithaImg },
+          { name: "Geethika", img: geethikaImg },
+          { name: "Krishna Teja", img: krishnaTejaImg },
+          { name: "Sri Charan", img: sriCharanImg },
+          { name: "Vaishnavi", img: vaishnaviImg },
+        ],
+      };
+    }
+    if (domain.role === "Design and Social Media" && domain.name === "Tanmayee Kyram") {
+      return {
+        ...domain,
+        name: "Abdul Raheem",
+        img: abdulRaheemLeadImg,
+        headerColor: "#4285F4",
+        coordinators: [
+          { name: "Ashwitha", img: ashwithaImg },
+          { name: "Geethika", img: geethikaImg },
+          { name: "Krishna Teja", img: krishnaTejaImg },
+          { name: "Sri Charan", img: sriCharanImg },
+          { name: "Vaishnavi", img: vaishnaviImg },
+        ],
+      };
+    }
+    if (domain.role === "Hardware") {
+      return {
+        ...domain,
+        name: "Sri Harshitha Yalla",
+        img: sriHarshithaLeadImg,
+        headerColor: "#FF73B0",
+        coordinators: [
+          { name: "Nithya Hasini", img: nithyaHasiniImg },
+          { name: "N Siddhartha", img: nSiddharthaImg },
+        ],
+      };
+    }
+    if (domain.role === "Testing and Cybersecurity" && domain.name === "Shahid Ameed") {
+      return {
+        ...domain,
+        name: "Ashraya",
+        img: ashrayaLeadImg,
+        headerColor: "#34A853",
+        coordinators: [
+          { name: "B Shashank", img: bShashankImg },
+          { name: "Shaun Angel", img: shaunAngelImg },
+        ],
+      };
+    }
+    if (domain.role === "Testing and Cybersecurity" && domain.name === "Harshitha Mandadi") {
+      return {
+        ...domain,
+        name: "Vardhan",
+        img: vardhanLeadImg,
+        headerColor: "#34A853",
+        coordinators: [
+          { name: "B Shashank", img: bShashankImg },
+          { name: "Shaun Angel", img: shaunAngelImg },
+        ],
+      };
+    }
+    if (domain.role === "Women In Tech") {
+      return {
+        ...domain,
+        name: "Yasaswini",
+        img: yasaswiniLeadImg,
+        headerColor: "#F9AB00",
+        coordinators: [
+          { name: "Pallavi Kampalli", img: kampalliPallaviImg },
+          { name: "Auti Sahasra", img: autiSahasraImg },
+        ],
+      };
+    }
+    return domain;
+  }).sort((a, b) => {
+    const order2027 = [
+      "Co",
+      "WebDev",
+      "Management",
+      "AppDev",
+      "Akash",
+      "CP",
+      "Hardware",
+      "Ashraya",
+      "Pavitra",
+      "Women In Tech",
+      "Kaushik P",
+      "Vardhan",
+      "Abdul Raheem",
+    ];
+    const keyOf = (d: DomainLead) =>
+      d.role.trim() === "Co"
+        ? "Co"
+        : order2027.includes(d.name)
+          ? d.name
+          : d.role;
+    return order2027.indexOf(keyOf(a)) - order2027.indexOf(keyOf(b));
+  }),
 };
 const data2025: OrgChartData = {
   facultyAdvisor: {
@@ -541,11 +776,11 @@ const headerColors = ["#F9AB00", "#34A853", "#4285F4", "#34A853", "#FF73B0", "#F
 
 const OrgChart = () => {
   useEffect(() => { window.scrollTo(0, 0) }, [])
-  const [year, setYear] = useState<number>(2026)
+  const [year, setYear] = useState<number>(2027)
   const [selectedPerson, setSelectedPerson] = useState<DomainLead | null>(null)
   const [currentCoordinator, setCurrentCoordinator] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const dataToDisplay = year === 2026 ? data2026 : year === 2025 ? data2025 : data2024
+  const dataToDisplay = year === 2027 ? data2027 : year === 2026 ? data2026 : year === 2025 ? data2025 : data2024
 
   const hideTimer = useRef<number | null>(null)
   const clearHideTimer = () => {
@@ -619,10 +854,14 @@ const OrgChart = () => {
 
 
         <div className="flex gap-2 mb-12 mt-7 p-1 rounded-full w-fit" style={{ background: "#E8F0FE" }}>
-          {[2026, 2025, 2024].map((y) => (
+          {[2027, 2026, 2025, 2024].map((y) => (
             <button
               key={y}
-              onClick={() => setYear(y)}
+              onClick={() => {
+                setYear(y);
+                setOpenIndex(null);
+                setSelectedPerson(null);
+              }}
               className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-200
                       ${year === y
                   ? " shadow-md"
@@ -682,85 +921,156 @@ const OrgChart = () => {
         </div>
 
 
-        <div
-          className="w-full pt-5 pb-16 flex flex-col items-center px-2 relative"
-          style={{ background: "#FFE8A5" }}
-        >
-          <img
-            src={arrow}
-            alt="arrow"
-            className="hidden [@media(min-width:1300px)]:block absolute left-[25%] top-[64px] h-20 w-auto"
-          />
-          <div className="flex items-center gap-2 sm:gap-3 mt-8 sm:mt-10 mb-6 sm:mb-8 flex-wrap justify-center">
+        {year === 2027 && (
+          <div
+            className="w-full pt-5 pb-16 flex flex-col items-center px-2 relative"
+            style={{ background: "#FFD6E8" }}
+          >
+            <img
+              src={arrowPink}
+              alt="arrow"
+              className="hidden [@media(min-width:1300px)]:block absolute left-[20%] top-[64px] h-20 w-auto"
+            />
+            <div className="flex items-center gap-2 sm:gap-3 mt-8 sm:mt-10 mb-6 sm:mb-8 flex-wrap justify-center">
 
-            <img src={brackets} alt="bracket" className="h-10 sm:h-12 md:h-16 w-auto" />
+              <img src={brackets} alt="bracket" className="h-10 sm:h-12 md:h-16 w-auto" />
 
-            <h2
-              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-tight 
-              bg-yellow-400 border-2 border-black px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 rounded-xl md:rounded-2xl text-center"
-            >
-              Chapter's Organizer
-            </h2>
+              <h2
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-normal tracking-tight 
+                border-2 border-black px-4 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 rounded-xl md:rounded-2xl text-center"
+                style={{ backgroundColor: "#FF73B0" }}
+              >
+                Chapter Organizers
+              </h2>
 
-            <img src={brackets} alt="bracket" className="h-10 sm:h-12 md:h-16 w-auto scale-x-[-1]" />
-
-          </div>
-
-          <div className="w-full max-w-[260px] sm:max-w-[300px] flex justify-center">
-            <div
-              className="border-2 relative border-gray-400
-              transition-all duration-300 hover:-translate-y-1 hover:shadow-sm
-              w-full flex flex-col items-center
-              py-5 sm:py-6 md:py-8 px-4 sm:px-5 md:px-6"
-              style={{ background: "#FFE8A5" }}
-            >
-              <div className="text-black text-center">
-                <img
-                  src={dataToDisplay.lead.img}
-                  alt={dataToDisplay.lead.role}
-                  className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[170px] md:h-[170px] object-cover rounded-full"
-                />
-
-                <h2
-                  className="text-lg font-semibold mt-4"
-                  style={{ fontFamily: '"Google Sans", sans-serif' }}
-                >
-                  {dataToDisplay.lead.name}
-                </h2>
-
-                <p
-                  className="text-sm text-gray-500"
-                  style={{ fontFamily: '"Google Sans", sans-serif' }}
-                >
-                  {dataToDisplay.lead.role} Lead
-                </p>
-              </div>
-
-
-              <svg className="absolute h-6 w-6 -top-3 -left-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
-
-              <svg className="absolute h-6 w-6 -bottom-3 -left-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
-
-              <svg className="absolute h-6 w-6 -top-3 -right-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
-
-              <svg className="absolute h-6 w-6 -bottom-3 -right-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
+              <img src={brackets} alt="bracket" className="h-10 sm:h-12 md:h-16 w-auto scale-x-[-1]" />
 
             </div>
+
+            <div className="w-full max-w-[960px] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 px-4 justify-items-center">
+              {[
+                { name: "D L Sarvani", img: dlSarvaniLeadImg },
+                { name: "Bhanu Prakash", img: bhanuPrakashCoLeadImg },
+                { name: "Pavitra", img: pavitraLeadImg },
+              ].map((organizer) => (
+                <div
+                  key={organizer.name}
+                  className="border-2 relative border-gray-400
+                  transition-all duration-300 hover:-translate-y-1 hover:shadow-sm
+                  w-full max-w-[260px] sm:max-w-[300px] flex flex-col items-center
+                  py-5 sm:py-6 md:py-8 px-4 sm:px-5 md:px-6"
+                  style={{ background: "#FFD6E8" }}
+                >
+                  <div className="text-black text-center flex flex-col items-center">
+                    <img
+                      src={organizer.img}
+                      alt={organizer.name}
+                      className="w-[110px] h-[110px] sm:w-[140px] sm:h-[140px] md:w-[170px] md:h-[170px] object-cover rounded-full"
+                    />
+
+                    <h2
+                      className="text-lg font-semibold mt-4"
+                      style={{ fontFamily: '"Google Sans", sans-serif' }}
+                    >
+                      {organizer.name}
+                    </h2>
+
+                    <p
+                      className="text-sm text-gray-500"
+                      style={{ fontFamily: '"Google Sans", sans-serif' }}
+                    >
+                      Organizer
+                    </p>
+                  </div>
+
+                  <svg className="absolute h-6 w-6 -top-3 -left-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+
+                  <svg className="absolute h-6 w-6 -bottom-3 -left-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+
+                  <svg className="absolute h-6 w-6 -top-3 -right-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+
+                  <svg className="absolute h-6 w-6 -bottom-3 -right-3 text-black" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </div>
+              ))}
+            </div>
+
+            <img
+              src={arcPink}
+              alt="arrow"
+              className="hidden [@media(min-width:1300px)]:block absolute right-[3%] 2xl:right-[10%] bottom-[38px] h-40 w-auto"
+            />
+          </div>
+        )}
+
+        <div
+          className="w-full py-10 sm:py-12 flex flex-col items-center px-4 sm:px-6 relative overflow-hidden"
+          style={{ backgroundColor: "#ffe7a5" }}
+        >
+          <div className="text-center mb-5 sm:mb-6 relative z-10">
+
+            <h2 className="text-xl sm:text-2xl font-normal tracking-tight text-[#1A1A1A]">
+              LEAD
+            </h2>
           </div>
 
-          <img
-            src={arc}
-            alt="arrow"
-            className="hidden [@media(min-width:1300px)]:block absolute right-[25%] bottom-[38px] h-40 w-auto"
-          />
+          <div
+            className="w-full max-w-[260px] sm:max-w-[280px] md:max-w-[300px] bg-white border-2 border-[#1A1A1A] rounded-xl overflow-hidden
+            shadow-[4px_4px_0px_#1A1A1A] transition-all duration-300 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#1A1A1A]
+            relative z-10"
+          >
+            <div
+              className="flex items-center justify-between px-4 py-2 border-b-2 border-[#1A1A1A]"
+              style={{ backgroundColor: "#FFF5D6" }}
+            >
+              <img
+                src={leadCircles}
+                alt="decorative circles"
+                className="h-3.5 w-auto object-contain select-none pointer-events-none"
+              />
+              <span className="text-[10px] tracking-wider uppercase text-gray-600 desc">
+                lead • {year}
+              </span>
+            </div>
+
+            <div className="flex flex-col items-center text-center px-6 py-5 sm:py-6">
+              <div className="relative flex-shrink-0">
+                <div
+                  className="absolute inset-0 translate-x-1 translate-y-1 rounded-full border border-[#1A1A1A]/30"
+                  style={{ backgroundColor: "rgba(255, 212, 39, 0.45)" }}
+                />
+                <img
+                  src={dataToDisplay.lead.img}
+                  alt={dataToDisplay.lead.name}
+                  className="relative w-[140px] h-[140px] sm:w-[160px] sm:h-[160px] md:w-[170px] md:h-[170px] object-cover rounded-full border-2 border-[#1A1A1A] bg-white"
+                />
+              </div>
+
+              <h3
+                className="text-lg font-semibold text-[#1A1A1A] mt-4"
+                style={{ fontFamily: '"Google Sans", sans-serif' }}
+              >
+                {dataToDisplay.lead.name}
+              </h3>
+
+              <p className="text-xs uppercase tracking-widest text-[#9E6B00] font-medium desc mt-1">
+                {dataToDisplay.lead.role ? `${dataToDisplay.lead.role} Lead` : "Lead"}
+              </p>
+
+              <img
+                src={leadGlobe}
+                alt="globe"
+                className="w-10 h-auto mt-3 object-contain select-none pointer-events-none"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="text-center mt-20 mb-20">
@@ -854,7 +1164,7 @@ const OrgChart = () => {
                           >
                             <div
                               className="relative flex items-center px-6 py-4 border-b border-black"
-                              style={{ backgroundColor: headerColors[colorIndex] }}
+                              style={{ backgroundColor: person.headerColor || headerColors[colorIndex] }}
                             >
                               <h2 className="text-base sm:text-lg font-semibold text-center w-full">
                                 {person.role} Coordinators
@@ -872,17 +1182,17 @@ const OrgChart = () => {
 
                             <div
                               className={`grid ${person.coordinators.length === 2
-                                  ? "grid-cols-1 sm:grid-cols-2"
-                                  : person.coordinators.length === 3
-                                    ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
-                                    : person.coordinators.length >= 4
-                                      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
-                                      : "grid-cols-1"
+                                ? "grid-cols-1 sm:grid-cols-2"
+                                : person.coordinators.length === 3
+                                  ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
+                                  : person.coordinators.length >= 4
+                                    ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+                                    : "grid-cols-1"
                                 } gap-6 sm:gap-8 px-4 sm:px-6 md:px-8 py-6 justify-items-center`}
                             >
                               {person.coordinators.map((coord, i) => (
                                 <motion.div
-                                  key={coord.name} 
+                                  key={coord.name}
                                   className="flex flex-col items-center text-center"
                                   initial={{ opacity: 0, scale: 0.85 }}
                                   animate={{ opacity: 1, scale: 1 }}
@@ -893,10 +1203,10 @@ const OrgChart = () => {
                                     src={coord.img}
                                     alt={coord.name}
                                     className={`${person.coordinators.length <= 2
-                                        ? "w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44"
-                                        : person.coordinators.length === 3
-                                          ? "w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40"
-                                          : "w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32"
+                                      ? "w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44"
+                                      : person.coordinators.length === 3
+                                        ? "w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40"
+                                        : "w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32"
                                       } object-cover mb-3`}
                                   />
 
