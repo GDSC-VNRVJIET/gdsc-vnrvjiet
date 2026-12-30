@@ -507,30 +507,7 @@ const data2027: OrgChartData = {
       };
     }
     return domain;
-  }).sort((a, b) => {
-    const order2027 = [
-      "Co",
-      "WebDev",
-      "Management",
-      "AppDev",
-      "Akash",
-      "CP",
-      "Hardware",
-      "Ashraya",
-      "Pavitra",
-      "Women In Tech",
-      "Kaushik P",
-      "Vardhan",
-      "Abdul Raheem",
-    ];
-    const keyOf = (d: DomainLead) =>
-      d.role.trim() === "Co"
-        ? "Co"
-        : order2027.includes(d.name)
-          ? d.name
-          : d.role;
-    return order2027.indexOf(keyOf(a)) - order2027.indexOf(keyOf(b));
-  }),
+  }).sort((a, b) => a.role.trim().localeCompare(b.role.trim())),
 };
 const data2025: OrgChartData = {
   facultyAdvisor: {
@@ -814,6 +791,22 @@ const arrangeRows = (groups: DomainGroup[]): DomainGroup[][] => {
   return rows;
 };
 
+const arrangeRowsInOrder = (groups: DomainGroup[]): DomainGroup[][] => {
+  const cards = groups.flatMap((group) => group.leads.map((lead) => ({ group, lead })));
+  const rows: DomainGroup[][] = [];
+  cards.forEach(({ group, lead }, i) => {
+    if (i % 3 === 0) rows.push([]);
+    const row = rows[rows.length - 1];
+    const previous = row[row.length - 1];
+    if (previous?.role === group.role) {
+      previous.leads.push(lead);
+      return;
+    }
+    row.push({ ...group, leads: [lead] });
+  });
+  return rows;
+};
+
 const OrgChart = () => {
   useEffect(() => { window.scrollTo(0, 0) }, [])
   const [year, setYear] = useState<number>(2027)
@@ -870,7 +863,8 @@ const OrgChart = () => {
 
   const panelRef = useRef<HTMLDivElement | null>(null);
 
-  const rows = arrangeRows(groupByDomain(domainLeads))
+  const domainGroups = groupByDomain(domainLeads)
+  const rows = year === 2027 ? arrangeRowsInOrder(domainGroups) : arrangeRows(domainGroups)
   const orderedGroups = rows.flat()
 
   useEffect(() => {
