@@ -7,7 +7,8 @@ function GlassCard({ profileImage, personRole, personName, bgColor, outlined }: 
   transition-all duration-300 hover:-translate-y-1 hover:shadow-md
   w-full ${outlined ? "h-full max-w-[340px] md:max-w-none" : "max-w-[260px] sm:max-w-[280px] md:max-w-[300px]"} mx-auto
   flex flex-col items-center
-  py-8 px-4 lg:px-6 bg-white`}
+  py-8 px-4 lg:px-6 ${bgColor ? "" : "bg-white"}`}
+  style={bgColor ? { backgroundColor: bgColor } : undefined}
   >
       <div className="text-black text-center">
 
@@ -15,6 +16,7 @@ function GlassCard({ profileImage, personRole, personName, bgColor, outlined }: 
           src={profileImage}
           alt={personRole}
           className="w-[170px] h-[170px] mx-auto object-cover"
+          style={bgColor ? { clipPath: "circle(48.5%)" } : undefined}
         />
 
         <h2
@@ -35,10 +37,10 @@ function GlassCard({ profileImage, personRole, personName, bgColor, outlined }: 
 
       {outlined && (
         <>
-          <span aria-hidden="true" className="absolute top-0 left-3.5 right-3.5 h-px bg-black" />
-          <span aria-hidden="true" className="absolute bottom-0 left-3.5 right-3.5 h-px bg-black" />
-          <span aria-hidden="true" className="absolute left-0 top-3.5 bottom-3.5 w-px bg-black" />
-          <span aria-hidden="true" className="absolute right-0 top-3.5 bottom-3.5 w-px bg-black" />
+          <span aria-hidden="true" className="absolute top-0 left-3.5 right-3.5 h-px bg-gray-400" />
+          <span aria-hidden="true" className="absolute bottom-0 left-3.5 right-3.5 h-px bg-gray-400" />
+          <span aria-hidden="true" className="absolute left-0 top-3.5 bottom-3.5 w-px bg-gray-400" />
+          <span aria-hidden="true" className="absolute right-0 top-3.5 bottom-3.5 w-px bg-gray-400" />
         </>
       )}
 

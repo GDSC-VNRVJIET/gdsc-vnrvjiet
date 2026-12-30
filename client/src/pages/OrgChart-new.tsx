@@ -1009,6 +1009,7 @@ const OrgChart = () => {
                   profileImage={person.img}
                   personRole={person.role}
                   personName={person.name}
+                  bgColor="transparent"
                   outlined
                 />
               ))}
@@ -1056,6 +1057,14 @@ const OrgChart = () => {
 
                 const person =
                   isOpenInRow ? orderedGroups[openIndex!] : null
+
+                const useLargeLayout =
+                  year === 2027 && person !== null && person.coordinators.length >= 4
+
+                const largeItemWidth =
+                  person?.coordinators.length === 4
+                    ? "w-[calc((100%-1.5rem)/2)] sm:w-[calc((100%-2rem)/2)]"
+                    : "w-[calc((100%-1.5rem)/2)] sm:w-[calc((100%-4rem)/3)]"
 
                 return (
                   <React.Fragment key={rowIndex}>
@@ -1129,19 +1138,21 @@ const OrgChart = () => {
                             </div>
 
                             <div
-                              className={`grid ${person.coordinators.length === 2
-                                ? "grid-cols-1 sm:grid-cols-2"
+                              className={`${useLargeLayout
+                                ? "flex flex-wrap justify-center"
+                                : person.coordinators.length === 2
+                                ? "grid grid-cols-1 sm:grid-cols-2"
                                 : person.coordinators.length === 3
-                                  ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
+                                  ? "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
                                   : person.coordinators.length >= 4
-                                    ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
-                                    : "grid-cols-1"
+                                    ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+                                    : "grid grid-cols-1"
                                 } gap-6 sm:gap-8 px-4 sm:px-6 md:px-8 py-6 justify-items-center`}
                             >
                               {person.coordinators.map((coord, i) => (
                                 <motion.div
                                   key={coord.name}
-                                  className="flex flex-col items-center text-center"
+                                  className={`flex flex-col items-center text-center ${useLargeLayout ? largeItemWidth : ""}`}
                                   initial={{ opacity: 0, scale: 0.85 }}
                                   animate={{ opacity: 1, scale: 1 }}
                                   transition={{ delay: i * 0.08 }}
@@ -1152,7 +1163,7 @@ const OrgChart = () => {
                                     alt={coord.name}
                                     className={`${person.coordinators.length <= 2
                                       ? "w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44"
-                                      : person.coordinators.length === 3
+                                      : person.coordinators.length === 3 || useLargeLayout
                                         ? "w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40"
                                         : "w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32"
                                       } object-cover mb-3`}
