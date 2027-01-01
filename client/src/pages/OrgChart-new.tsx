@@ -339,6 +339,22 @@ const data2026: OrgChartData = {
   ],
 };
 
+const order2027 = [
+  "Bhanu Prakash",
+  "Sri Hansika Venigalla",
+  "Sai Rithesh Domakuntla",
+  "Akash",
+  "Kaushik P",
+  "Pavan Kumar",
+  "Vardhan",
+  "Ashraya",
+  "Yasaswini",
+  "Pavitra",
+  "Abdul Raheem",
+  "R. Sathwika Reddy",
+  "Sri Harshitha Yalla",
+];
+
 const data2027: OrgChartData = {
   ...data2026,
   lead: { role: "", name: "D L Sarvani", img: dlSarvaniLeadImg },
@@ -507,7 +523,7 @@ const data2027: OrgChartData = {
       };
     }
     return domain;
-  }).sort((a, b) => a.role.trim().localeCompare(b.role.trim())),
+  }).sort((a, b) => order2027.indexOf(a.name) - order2027.indexOf(b.name)),
 };
 const data2025: OrgChartData = {
   facultyAdvisor: {
@@ -751,6 +767,23 @@ const headerColors = ["#F9AB00", "#34A853", "#4285F4", "#34A853", "#FF73B0", "#F
 
 const doodleFade = "linear-gradient(to bottom, transparent, #000 120px, #000 calc(100% - 200px), transparent calc(100% - 40px))";
 
+const domainOrder = [
+  "Co",
+  "Outreach",
+  "WebDev",
+  "AppDev",
+  "AIML",
+  "ML",
+  "CP",
+  "Testing and Cybersecurity",
+  "Women In Tech",
+  "Design",
+  "Design and Social Media",
+  "Social Media",
+  "Management",
+  "Hardware",
+];
+
 const isCoLead = (person: DomainLead) => person.role.trim() === "Co";
 
 interface DomainGroup extends DomainLead { leads: DomainLead[] }
@@ -771,24 +804,6 @@ const groupByDomain = (people: DomainLead[]): DomainGroup[] => {
     });
   });
   return groups;
-};
-
-const arrangeRows = (groups: DomainGroup[]): DomainGroup[][] => {
-  const singles = groups.filter((group) => group.leads.length === 1);
-  const pairs = groups.filter((group) => group.leads.length > 1);
-  const rows: DomainGroup[][] = [];
-  const openingRows = Math.max(0, Math.floor((singles.length - pairs.length) / 3));
-  for (let i = 0; i < openingRows; i++) {
-    rows.push(singles.splice(0, 3));
-  }
-  pairs.forEach((pair, i) => {
-    const single = singles.splice(0, 1);
-    rows.push(i % 2 === 0 ? [pair, ...single] : [...single, pair]);
-  });
-  while (singles.length > 0) {
-    rows.push(singles.splice(0, 3));
-  }
-  return rows;
 };
 
 const arrangeRowsInOrder = (groups: DomainGroup[]): DomainGroup[][] => {
@@ -859,12 +874,12 @@ const OrgChart = () => {
     : [dataToDisplay.lead]
   const domainLeads = year === 2027
     ? dataToDisplay.domainLeads.filter((person) => !isCoLead(person))
-    : dataToDisplay.domainLeads
+    : [...dataToDisplay.domainLeads].sort((a, b) => domainOrder.indexOf(a.role.trim()) - domainOrder.indexOf(b.role.trim()))
 
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   const domainGroups = groupByDomain(domainLeads)
-  const rows = year === 2027 ? arrangeRowsInOrder(domainGroups) : arrangeRows(domainGroups)
+  const rows = arrangeRowsInOrder(domainGroups)
   const orderedGroups = rows.flat()
 
   useEffect(() => {
